@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para mi Chocolatito Negro 🏍️</title>
+  <link rel="stylesheet" href="sttyles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- MÚSICA DE FONDO -->
+<audio id="bg-music" loop>
+  <source src="I Know What You Want (1).mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón para activar/pausar -->
+<button id="music-btn" onclick="toggleMusic()">🎵</button>
+  <!-- PARTÍCULAS DE FONDO -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- CURSOR PERSONALIZADO -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-trail" id="cursor-trail"></div>
+
+  <!-- ===================== HERO / PORTADA ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="flame-container">
+      <div class="flame flame-1"></div>
+      <div class="flame flame-2"></div>
+      <div class="flame flame-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">🏍️ HOY ES TU DÍA 🏍️</div>
+      <h1 class="hero-title">
+        <span class="title-line-1">FELIZ</span>
+        <span class="title-line-2">CUMPLEAÑOS</span>
+        <span class="title-line-3 chocolatito">Mi Chocolatito<br>Negro 🍫</span>
+      </h1>
+      <p class="hero-subtitle">El mejor del mundo, el más chingón, el que nunca falla.</p>
+      <div class="hero-date-badge">
+        <span class="date-label">Hoy,</span>
+        <span class="date-value" id="hero-date"></span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn-main" onclick="scrollToSection('mensaje')">Ver tu mensaje 💌</button>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Desliza hacia abajo</span>
+      <div class="scroll-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+      </div>
+    </div>
+
+    <!-- Moto SVG decorativa -->
+    <div class="moto-deco hero-moto">
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#ff6a00" stroke-width="2">
+          <!-- Rueda trasera -->
+          <circle cx="40" cy="55" r="20" stroke="#ff6a00" stroke-width="2.5"/>
+          <circle cx="40" cy="55" r="10"/>
+          <!-- Rueda delantera -->
+          <circle cx="160" cy="55" r="20" stroke="#ff6a00" stroke-width="2.5"/>
+          <circle cx="160" cy="55" r="10"/>
+          <!-- Chasis -->
+          <line x1="40" y1="35" x2="160" y2="35"/>
+          <line x1="40" y1="35" x2="30" y2="55"/>
+          <line x1="160" y1="35" x2="170" y2="55"/>
+          <!-- Tanque -->
+          <rect x="70" y="20" width="60" height="20" rx="5" fill="#1a1a1a"/>
+          <!-- Asiento -->
+          <ellipse cx="90" cy="20" rx="30" ry="6" fill="#ff6a00" opacity="0.7"/>
+          <!-- Manubrio -->
+          <line x1="155" y1="18" x2="175" y2="30"/>
+          <line x1="155" y1="18" x2="165" y2="18"/>
+          <!-- Escape -->
+          <path d="M40,48 Q20,50 10,60" stroke="#ff6a00" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== CONTADOR DE EDAD ===================== -->
+  <section class="age-counter" id="age-counter">
+    <div class="section-bg-pattern"></div>
+    <div class="container">
+      <div class="age-display">
+        <div class="age-label">Hoy cumples</div>
+        <div class="age-number" id="age-num">??</div>
+        <div class="age-suffix">años de ser el más chido</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" data-delay="0">
+          <div class="stat-icon">☀️</div>
+          <div class="stat-num" data-target="0" id="stat-dias">0</div>
+          <div class="stat-label">Días vividos</div>
+        </div>
+        <div class="stat-card" data-delay="200">
+          <div class="stat-icon">🏍️</div>
+          <div class="stat-num" data-target="0" id="stat-km">0</div>
+          <div class="stat-label">km de aventuras (estimados)</div>
+        </div>
+        <div class="stat-card" data-delay="400">
+          <div class="stat-icon">💪</div>
+          <div class="stat-num" data-target="100" id="stat-chido">0</div>
+          <div class="stat-label">% chingón</div>
+        </div>
+        <div class="stat-card" data-delay="600">
+          <div class="stat-icon">❤️</div>
+          <div class="stat-num" data-target="1" id="stat-amigo">0</div>
+          <div class="stat-label">Amigo del alma</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENSAJE PRINCIPAL ===================== -->
+  <section class="mensaje" id="mensaje">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">💌 Para ti</div>
+        <h2 class="section-title">Unas palabras para ti <br><span class="accent">beibi</span></h2>
+      </div>
+
+      <div class="mensaje-card">
+        <div class="mensaje-decoration">
+          <div class="deco-line deco-line-1"></div>
+          <div class="deco-line deco-line-2"></div>
+        </div>
+        <div class="mensaje-icon">🍫</div>
+        <p class="mensaje-text">
+          Oye, mi <strong>Chocolatito Negro</strong>… hoy es tu día y no podía dejar pasar la oportunidad de decirte lo mucho que te aprecio bb.
+        </p>
+        <p class="mensaje-text">
+          Eres de esas personas que aparecen en la vida y la hacen mejor sin ni siquiera intentarlo. Siempre ahí, siempre con la palabra correcta, siempre dispuesto a dar la cara.
+        </p>
+        <p class="mensaje-text">
+          Así como te avientas en tu moto sin miedo, así enfrentas la vida — con actitud, con ganas, con estilo. Y eso, carnal, no tiene precio.
+        </p>
+        <p class="mensaje-text highlight-text">
+          Que hoy sea tan chido como tú. Te lo mereces todo y más. 🔥
+        </p>
+        <div class="firma">— Tu chocolatito blanco que te quiere un chingo 🤜🤛</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERÍA DE FOTOS - PARTE 1 ===================== -->
+  <section class="galeria" id="galeria-1">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">📸 Recuerdos</div>
+        <h2 class="section-title">Momentos que<br><span class="accent">valen todo</span></h2>
+        <p class="section-subtitle">No tengo tantas imagenes de ti o nosotros, sorry</p>
+      </div>
+
+      <div class="gallery-masonry">
+
+        <!-- FOTO 1 -->
+        <div class="gallery-item gallery-item--tall reveal-item" data-index="1">
+          <img src="7.jpeg" alt="Descripción">
+          <!-- Para agregar tu foto real, cambia el div arriba por: -->
+          <!-- <img src="foto1.jpg" alt="Descripción"> -->
+          
+        </div>
+
+        <!-- FOTO 2 -->
+        <div class="gallery-item reveal-item" data-index="2">
+          
+            <img src="2.jpeg" alt="Descripción">
+        </div>
+
+        <!-- FOTO 3 -->
+        <div class="gallery-item gallery-item--wide reveal-item" data-index="3">
+          
+            <img src="3.jpeg" alt="Descripción">
+        </div>
+
+        <!-- FOTO 4 -->
+        <div class="gallery-item reveal-item" data-index="4">
+          <img src="4.jpeg" alt="Descripción">
+        </div>
+
+        <!-- FOTO 5 -->
+        <div class="gallery-item gallery-item--tall reveal-item" data-index="5">
+          <img src="5.jpeg" alt="Descripción">
+        </div>
+
+        <!-- FOTO 6 -->
+        <div class="gallery-item reveal-item" data-index="6">
+          <img src="6.jpeg" alt="Descripción">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RAZONES POR LAS QUE ES EL MEJOR ===================== -->
+  <section class="razones" id="razones">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">⭐ Razones</div>
+        <h2 class="section-title">Por qué eres<br><span class="accent">el mejor pana</span></h2>
+      </div>
+
+      <div class="razones-timeline">
+
+        <div class="razon-item razones-reveal" data-side="left">
+          <div class="razon-icon-wrap">
+            <div class="razon-icon">🏍️</div>
+          </div>
+          <div class="razon-content">
+            <h3>Tienes la actitud de un rider</h3>
+            <p>No le bajas a nada. Así como en la moto, en la vida vas con todo. Sin frenos, con ganas, con estilo.</p>
+          </div>
+          <div class="razon-number">01</div>
+        </div>
+
+        <div class="razon-item razones-reveal" data-side="right">
+          <div class="razon-icon-wrap">
+            <div class="razon-icon">💪</div>
+          </div>
+          <div class="razon-content">
+            <h3>Siempre das la cara</h3>
+            <p>Cuando hay bronca o cuando hay fiesta, tú estás. Eso no tiene precio bb.</p>
+          </div>
+          <div class="razon-number">02</div>
+        </div>
+
+        <div class="razon-item razones-reveal" data-side="left">
+          <div class="razon-icon-wrap">
+            <div class="razon-icon">😂</div>
+          </div>
+          <div class="razon-content">
+            <h3>Tu humor es de otro nivel</h3>
+            <p>Con tu cara nadie se pone triste. Tienes el don de alegrar hasta al más amargado we.</p>
+          </div>
+          <div class="razon-number">03</div>
+        </div>
+
+        
+
+        <div class="razon-item razones-reveal" data-side="left">
+          <div class="razon-icon-wrap">
+            <div class="razon-icon">🔥</div>
+          </div>
+          <div class="razon-content">
+            <h3>Nunca te apaga nada</h3>
+            <p>La vida te ha dado sus golpes, pero tú siempre vuelves con más fuerza. Aunq aveces se lo pidas a meta, pero eres el mejor.</p>
+          </div>
+          <div class="razon-number">04</div>
+        </div>
+
+        <div class="razon-item razones-reveal" data-side="right">
+          <div class="razon-icon-wrap">
+            <div class="razon-icon">❤️</div>
+          </div>
+          <div class="razon-content">
+            <h3>Tu lealtad no tiene límite</h3>
+            <p>Amigo de verdad, de esos que quedan poquitos. Tú eres uno de esos. Uno de los buenos.</p>
+          </div>
+          <div class="razon-number">05</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEO 1 ===================== -->
+  <section class="video-section" id="video-1">
+    <div class="video-bg-glow"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">🎬 Primer Video</div>
+        <h2 class="section-title">Un momento<br><span class="accent">en movimiento</span></h2>
+        <p class="section-subtitle">Reemplaza el src del video con tu archivo real</p>
+      </div>
+
+      <div class="video-wrapper">
+       
+        <!-- Descomenta esta línea y pon tu video real: -->
+         <video src="20.mp4" controls class="video-real" poster="portada1.jpg"></video> 
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== GALERÍA - PARTE 2 ===================== -->
+  <section class="galeria galeria-2" id="galeria-2">
+    <div class="container">
+      
+
+      <div class="gallery-grid-alt">
+
+        
+
+        <!-- FOTO 12 -->
+        <div class="gallery-item-alt reveal-item" data-index="12">
+          <img src="15.jpeg" alt="Descripción">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FRASES MOTIVACIONALES ===================== -->
+  <section class="frases" id="frases">
+    <div class="frases-track-wrapper">
+      <div class="frases-track" id="frases-track">
+        <span>🏍️ Vive rápido</span>
+        <span class="dot">•</span>
+        <span>🍫 Chocolatito Negro</span>
+        <span class="dot">•</span>
+        <span>🔥 El más chingón</span>
+        <span class="dot">•</span>
+        <span>💪 Nunca se raja</span>
+        <span class="dot">•</span>
+        <span>🎂 Feliz Cumpleaños</span>
+        <span class="dot">•</span>
+        <span>🏍️ Rider de corazón</span>
+        <span class="dot">•</span>
+        <span>❤️ El mejor cuate</span>
+        <span class="dot">•</span>
+        <span>🌙 Leyenda viva</span>
+        <span class="dot">•</span>
+        <!-- Duplicado para loop infinito -->
+        <span>🏍️ Vive rápido</span>
+        <span class="dot">•</span>
+        <span>🍫 Chocolatito Negro</span>
+        <span class="dot">•</span>
+        <span>🔥 El más chingón</span>
+        <span class="dot">•</span>
+        <span>💪 Nunca se raja</span>
+        <span class="dot">•</span>
+        <span>🎂 Feliz Cumpleaños</span>
+        <span class="dot">•</span>
+        <span>🏍️ Rider de corazón</span>
+        <span class="dot">•</span>
+        <span>❤️ El mejor cuate</span>
+        <span class="dot">•</span>
+        <span>🌙 Leyenda viva</span>
+        <span class="dot">•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEO 2 ===================== -->
+  <section class="video-section video-section-2" id="video-2">
+    <div class="video-bg-glow glow-2"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">🎬 Segundo Video</div>
+        <h2 class="section-title">Otro momento<br><span class="accent">para el recuerdo</span></h2>
+        <p class="section-subtitle">Reemplaza el src del video con tu archivo real</p>
+      </div>
+
+      <div class="video-wrapper">
+        
+        <!-- Descomenta esta línea y pon tu video real: -->
+       <video src="19.mp4" controls class="video-real" poster="portada2.jpg"></video> 
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERÍA - PARTE 3 ===================== -->
+  
+
+  <!-- ===================== DESEO FINAL / CIERRE ===================== -->
+  <section class="cierre" id="cierre">
+    <div class="cierre-bg"></div>
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <div class="container">
+      <div class="cierre-content">
+        <div class="cierre-moto">
+          <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg" class="moto-svg-big">
+            <g fill="none" stroke="#ff6a00" stroke-width="3" stroke-linecap="round">
+              <circle cx="60" cy="80" r="30" stroke="#ff6a00" stroke-width="3"/>
+              <circle cx="60" cy="80" r="14"/>
+              <circle cx="240" cy="80" r="30" stroke="#ff6a00" stroke-width="3"/>
+              <circle cx="240" cy="80" r="14"/>
+              <line x1="60" y1="50" x2="240" y2="50"/>
+              <path d="M60,50 L50,80" />
+              <path d="M240,50 L250,80"/>
+              <rect x="110" y="25" width="90" height="30" rx="8" fill="#1a1a1a" stroke="#ff6a00"/>
+              <ellipse cx="130" cy="25" rx="42" ry="9" fill="#ff6a00" opacity="0.8"/>
+              <path d="M235,22 L265,40" stroke-width="4"/>
+              <line x1="235" y1="22" x2="252" y2="22" stroke-width="4"/>
+              <path d="M60,72 Q30,75 12,90" stroke="#ff6a00" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="fireworks">
+          <div class="firework fw-1">🎆</div>
+          <div class="firework fw-2">🎇</div>
+          <div class="firework fw-3">✨</div>
+          <div class="firework fw-4">🎆</div>
+          <div class="firework fw-5">🎇</div>
+        </div>
+
+        <h2 class="cierre-title">
+          <span class="cierre-line-1">Que este año</span>
+          <span class="cierre-line-2">sea tan<br>COOL</span>
+          <span class="cierre-line-3">como tú</span>
+        </h2>
+
+        <p class="cierre-texto">
+          Feliz cumpleaños, mi <strong>Chocolatito Negro</strong>. Que la vida te llene de aventuras, rodadas, y personas que te quieran como te mereces. 🏍️🍫❤️
+        </p>
+
+        <div class="cierre-fecha">
+          <span id="cierre-date"></span>
+        </div>
+
+        <button class="btn-confetti" id="btn-confetti">
+          🎊 ¡Lanzar confetti! 🎊
+        </button>
+
+        <div class="cierre-firma">
+          <div class="firma-linea"></div>
+          <p>Con todo el cariño del mundo,<br><strong>Tu compa del servicio 🤜🤛</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-moto-track">
+      <div class="footer-moto-icon">🏍️</div>
+    </div>
+    <p class="footer-text">Hecho con ia la vdd pero con mucho esfuerzo para mi Chocolatito Negro</p>
+    <p class="footer-sub">© <span id="footer-year"></span> — Feliz cumpleaños, bb 🍫🔥</p>
+  </footer>
+
+  <script src="js.js"></script>
+</body>
+</html>
